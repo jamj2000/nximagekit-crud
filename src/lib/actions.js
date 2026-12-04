@@ -1,7 +1,7 @@
 'use server'
 import imagekit from '@/lib/imagekit'
 import path from 'path'
-import { revalidatePath } from 'next/cache'
+import { io, revalidatePath } from 'next/cache'
 
 /*
 OPERACIONES CRUD
@@ -19,6 +19,8 @@ const FOLDER = 'galería'
 
 
 export async function imgRetrieveAll() {
+  await io()
+
   const result = await imagekit.assets.list({
     path: `/${FOLDER}`,
     type: 'file',

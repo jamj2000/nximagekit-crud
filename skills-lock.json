@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "next-cache-components-adoption": {
+      "commit": "b235f788087e28d9a3ce62b9a0a2784d54d01a90",
+      "computedHash": "337c8f8a3e1f10341978cab858008f707e3a77e313de7e85d4e94e915c354a6b",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
