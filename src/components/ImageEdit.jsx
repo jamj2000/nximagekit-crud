@@ -1,5 +1,5 @@
 'use client'
-import InputImage from '@/components/InputImage';
+import { InputImage } from '@/components/InputImage';
 import { imgUpdate, imgDelete } from '@/lib/actions';
 import { Eye, RotateCw, Trash } from 'lucide-react';
 import { useActionState, useEffect } from "react";
@@ -30,28 +30,28 @@ function ImageEdit({ img }) {
 
     return (
         <form className='w-fit relative'>
-            <input type='hidden' name='public_id' value={img.public_id} />
+            <input type='hidden' name='fileId' value={img.fileId} />
 
-            <InputImage image={img.secure_url} />
+            <InputImage value={img.url} />
 
             <div
                 onClick={() => document.getElementById(dialogId).showModal()}
-                className={`absolute bottom-[88px] right-2 p-1 border border-slate-300 bg-blue-400 text-white hover:bg-blue-500 rounded-full`}>
+                className={`absolute bottom-[108px] right-2 p-1 border border-slate-300 bg-blue-400 text-white hover:bg-blue-500 rounded-full`}>
                 <Eye />
             </div>
             <dialog
                 id={dialogId}
                 onClick={() => document.getElementById(dialogId).close()}
                 className='backdrop:bg-black/50 backdrop:backdrop-blur-none'>
-                <img src={img.secure_url} alt="view" />
+                <img src={img.url} alt="view" />
             </dialog>
 
             <button formAction={actionUpdate} title='ACTUALIZAR' disabled={pendingUpdate}
-                className={`absolute bottom-[48px] right-2 p-1 border border-slate-300 bg-yellow-400 text-white hover:bg-yellow-500 rounded-full disabled:bg-slate-400`}>
+                className={`absolute bottom-[68px] right-2 p-1 border border-slate-300 bg-yellow-400 text-white hover:bg-yellow-500 rounded-full disabled:bg-slate-400`}>
                 <RotateCw />
             </button>
             <button formAction={actionDelete} title='ELIMINAR' disabled={pendingDelete}
-                className={`absolute bottom-[8px] right-2 p-1 border border-slate-300 bg-red-400 text-white hover:bg-red-500 rounded-full disabled:bg-slate-400`}>
+                className={`absolute bottom-[28px] right-2 p-1 border border-slate-300 bg-red-400 text-white hover:bg-red-500 rounded-full disabled:bg-slate-400`}>
                 <Trash />
             </button>
 

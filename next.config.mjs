@@ -4,16 +4,17 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**.cloudinary.com',
+        hostname: 'ik.imagekit.io',
       },
     ],
   },
   experimental: {
     serverActions: {
-      // By default, the maximum size of the request body sent to a Server Action is 1MB
+      // Maximum size of the request body
       bodySizeLimit: '4mb',
     },
   },
 }
 
 export default nextConfig;
+

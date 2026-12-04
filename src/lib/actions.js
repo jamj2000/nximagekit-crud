@@ -1,7 +1,7 @@
 'use server'
-import cloudinary from '@/lib/cloudinary'
-import { revalidatePath } from 'next/cache';
-import path from 'node:path'
+import imagekit from '@/lib/imagekit'
+import path from 'path'
+import { revalidatePath } from 'next/cache'
 
 /*
 OPERACIONES CRUD
@@ -19,12 +19,14 @@ const FOLDER = 'galería'
 
 
 export async function imgRetrieveAll() {
+  const result = await imagekit.assets.list({
+    path: `/${FOLDER}`,
+    type: 'file',
+    limit: 500,
+    skip: 0,
+  })
 
-  const result = await cloudinary.api.resources_by_asset_folder(FOLDER, {
-    max_results: 500
-  });
-
-  return result.resources;
+  return Array.isArray(result) ? result : []
 }
 
 
@@ -33,30 +35,29 @@ export async function imgRetrieveAll() {
 export async function imgCreate(prevState, formData) {
   const file = formData.get('file')
 
-  // console.log(file);
-
-  const fileBuffer = await file.arrayBuffer();
-
-  let mime = file.type;
-  let encoding = 'base64';
-  let base64Data = Buffer.from(fileBuffer).toString('base64');
-  let fileUri = 'data:' + mime + ';' + encoding + ',' + base64Data;
+  if (!file || file.size === 0) {
+    return { error: 'Debes seleccionar una imagen' }
+  }
 
   try {
-    // Transformamos imagen al subirla
-    // width: 600, height: 370, aspect-ratio: 1.62
-    const result = await cloudinary.uploader.upload(fileUri, {
-      invalidate: true,
-      asset_folder: FOLDER,
-      public_id: path.parse(file.name).name,
-      aspect_ratio: "1.62",
-      width: 600,
-      crop: "fill",
-      gravity: "center"
+    const result = await imagekit.files.upload({
+      file,
+      fileName: path.parse(file.name).name,
+      folder: FOLDER,
+      useUniqueFileName: false,
+      overwriteFile: true,
+      transformation: {
+        pre: 'w-600,ar-1.62,c-maintain_ratio',
+      },
     })
 
-    revalidatePath('/');
-    return { success: `Imagen subida: ${result.public_id}` }
+    revalidatePath('/')
+
+    return {
+      success: `Imagen subida: ${result.url}`,
+      url: result.url,
+    }
+
   } catch (error) {
     return { error: error.message }
   }
@@ -66,55 +67,53 @@ export async function imgCreate(prevState, formData) {
 
 
 export async function imgUpdate(prevState, formData) {
-  const public_id = formData.get('public_id')
+  const fileId = formData.get('fileId')
   const file = formData.get('file')
 
-  const fileBuffer = await file.arrayBuffer();
-
-  let mime = file.type;
-  let encoding = 'base64';
-  let base64Data = Buffer.from(fileBuffer).toString('base64');
-  let fileUri = 'data:' + mime + ';' + encoding + ',' + base64Data;
+  if (!file || file.size === 0) {
+    return { error: 'Debes seleccionar una imagen' }
+  }
 
   try {
-    // Transformamos imagen al subirla
-    // width: 600, height: 370, aspect-ratio: 1.62
-    const result = await cloudinary.uploader.upload(fileUri, {
-      invalidate: true,
-      asset_folder: FOLDER,
-      public_id,
-      aspect_ratio: "1.62",
-      width: 600,
-      crop: "fill",
-      gravity: "center"
+    const result = await imagekit.files.upload({
+      file,
+      fileName: file.name,
+      folder: `/${FOLDER}`,
+      useUniqueFileName: false,
+      overwriteFile: true,
+      overwriteAITags: false,
+      transformation: {
+        pre: 'w-600,h-370,c-maintain_ratio',
+      },
     })
 
-    revalidatePath('/');
-    return { success: `Imagen actualizada: ${result.public_id}` }
+    revalidatePath('/')
+
+    return {
+      success: `Imagen actualizada: ${result.fileId}`,
+    }
+
   } catch (error) {
-    console.log(error);
+    console.log(error)
     return { error: error.message }
   }
 }
 
 
 
-/*
-cuando eliminamos un elemento usaremos refresh en el cliente 
-en lugar de revalidatePath en el servidor para dar tiempo
-a mostrar el mensaje success o error antes de 
-eliminar el elemento de la vista
-*/
+
 export async function imgDelete(prevState, formData) {
-  const public_id = formData.get('public_id')
+  const fileId = formData.get('fileId')
 
   try {
-    await cloudinary.uploader.destroy(public_id, { invalidate: true });
+    await imagekit.files.delete(fileId)
 
-    // revalidatePath('/');  
-    return { success: `Imagen eliminada: ${public_id}` }
+    return {
+      success: `Imagen eliminada: ${fileId}`,
+    }
+
   } catch (error) {
-    console.log(error);
+    console.log(error)
     return { error: error.message }
   }
 }
