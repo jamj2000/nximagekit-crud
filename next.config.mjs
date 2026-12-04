@@ -9,6 +9,7 @@ const nextConfig = {
     ],
   },
   experimental: {
+    agentUpgrade: 'latest',
     serverActions: {
       // Maximum size of the request body
       bodySizeLimit: '4mb',
