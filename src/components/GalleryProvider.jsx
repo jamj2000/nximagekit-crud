@@ -1,5 +1,5 @@
 'use client'
-import { createContext, useCallback, useContext, useState } from 'react'
+import { createContext, useContext, useState } from 'react'
 
 const GalleryContext = createContext(null)
 
@@ -11,16 +11,16 @@ const GalleryContext = createContext(null)
 export function GalleryProvider({ children }) {
   const [images, setImages] = useState(null)
 
-  const syncImages = useCallback((initialImages) => {
+  const syncImages = (initialImages) => {
     setImages((prev) => {
       if (!prev) return initialImages
       const ids = new Set(initialImages.map((img) => img.fileId))
       const extra = prev.filter((img) => !ids.has(img.fileId))
       return [...extra, ...initialImages]
     })
-  }, [])
+  }
 
-  const addImage = useCallback((image) => {
+  const addImage = (image) => {
     setImages((prev) => {
       const list = prev ?? []
       const exists = list.some((img) => img.fileId === image.fileId)
@@ -28,24 +28,22 @@ export function GalleryProvider({ children }) {
         ? list.map((img) => (img.fileId === image.fileId ? image : img))
         : [...list, image]
     })
-  }, [])
+  }
 
-  const updateImage = useCallback((image) => {
+  const updateImage = (image) => {
     setImages((prev) =>
       (prev ?? []).map((img) => (img.fileId === image.fileId ? image : img))
     )
-  }, [])
+  }
 
-  const removeImage = useCallback((fileId) => {
+  const removeImage = (fileId) => {
     setImages((prev) => (prev ?? []).filter((img) => img.fileId !== fileId))
-  }, [])
+  }
 
   return (
-    <GalleryContext.Provider
-      value={{ images, syncImages, addImage, updateImage, removeImage }}
-    >
+    <GalleryContext value={{ images, syncImages, addImage, updateImage, removeImage }}>
       {children}
-    </GalleryContext.Provider>
+    </GalleryContext>
   )
 }
 

@@ -10,20 +10,7 @@ import { toast } from 'sonner';
 function ImageNew() {
     const { addImage } = useGallery()
     const [resetKey, setResetKey] = useState(0)
-    const [stateCreate, actionCreate, pendingCreate] = useActionState(
-        // async (prevState, formData) => {
-        //     const result = await imgCreate(prevState, formData)
-        //     if (result?.success) {
-        //         toast.success(result.success)
-        //         if (result.image) addImage(result.image)
-        //         setResetKey((k) => k + 1)
-        //     }
-        //     if (result?.error) toast.error(result.error)
-        //     return result
-        // },
-        imgCreate,
-        null
-    )
+    const [stateCreate, actionCreate, pendingCreate] = useActionState(imgCreate, null)
 
     useEffect(() => {
         if (stateCreate?.success) {
@@ -34,7 +21,7 @@ function ImageNew() {
         if (stateCreate?.error) {
             toast.error(stateCreate.error)
         }
-    }, [stateCreate])
+    }, [stateCreate, addImage])
 
 
     return (
