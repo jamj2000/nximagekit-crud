@@ -10,7 +10,7 @@ export default function Home() {
     <main className='p-5'>
       <h1 className='text-3xl font-bold text-blue-600'>Galería de imágenes</h1>
       <div>
-        <b>Arrastra y suelta</b> una nueva imagen sobre la anterior, <b>o haz doble click</b>, y luego pulsa
+        <b>Arrastra y suelta</b> una nueva imagen sobre la anterior, <b>o haz click</b>, y luego pulsa
         <ul>
           <li><CloudUpload className='ml-4 inline' /> para SUBIR</li>
           <li><RotateCw className='ml-4 inline' /> para ACTUALIZAR</li>
