@@ -4,9 +4,9 @@
     "display": "standalone",
     "scope": "/",
     "start_url": "/",
-    "name": "NextJS Cloudinary CRUD",
-    "short_name": "nxcloudinary-crud",
-    "description": "NextJS Photo Gallery App using Cloudinary",
+    "name": "NextJS ImageKit CRUD",
+    "short_name": "nximagekit-crud",
+    "description": "NextJS Photo Gallery App using ImageKit",
     "icons": [
         {
             "src": "icons/icon-192x192.png",

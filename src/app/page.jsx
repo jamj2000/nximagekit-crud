@@ -2,6 +2,7 @@ import { CloudUpload, RotateCw } from 'lucide-react';
 import { Suspense } from 'react';
 import Galeria from '@/components/Galeria';
 import ImageNew from '@/components/ImageNew';
+import { GalleryProvider } from '@/components/GalleryProvider';
 
 
 export default function Home() {
@@ -18,13 +19,15 @@ export default function Home() {
       </div>
       <br />
 
-      <ImageNew />
+      <GalleryProvider>
+        <ImageNew />
 
-      <Suspense fallback={
-        <p className='text-2xl font-bold text-blue-300 animate-pulse'>Obteniendo imágenes...</p>
-      }>
-        <Galeria />
-      </Suspense>
+        <Suspense fallback={
+          <p className='text-2xl font-bold text-blue-300 animate-pulse'>Obteniendo imágenes...</p>
+        }>
+          <Galeria />
+        </Suspense>
+      </GalleryProvider>
     </main>
   )
 }
