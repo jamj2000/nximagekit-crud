@@ -13,10 +13,10 @@ export default function Error({ error, reset }) {
             <h2 className='text-red-400 text-2xl font-bold'>Hubo una excepción no capturada</h2>
             <p>{error.message}</p>
 
-            <ul className='list-disc p-4'>
+            {/* <ul className='list-disc p-4'>
                 <li className='text-red-700'>¿Has intentado subir una imagen mayor de 4MB?</li>
                 <li className='text-red-700'>¿Has superado el límite de 500 operaciones?</li>
-            </ul>
+            </ul> */}
 
             <button
                 onClick={() => reset()}

@@ -14,9 +14,9 @@ export default function GalleryList({ initialImages }) {
 
   return (
     <div className='grid grid-cols-[repeat(auto-fit,324px)] gap-4'>
-      {displayedImages.map((img) => (
-        <ImageEdit key={img.fileId} img={img} />
-      ))}
+      {
+        displayedImages.map(img => <ImageEdit key={img.fileId} img={img} />)
+      }
     </div>
   )
 }

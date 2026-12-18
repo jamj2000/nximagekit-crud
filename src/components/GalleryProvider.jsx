@@ -4,7 +4,9 @@ import { createContext, useCallback, useContext, useState } from 'react'
 const GalleryContext = createContext(null)
 
 /**
- * Holds client-side gallery state synchronized from initial server data and action results.
+ * Mantiene el estado de la galería en el lado del cliente, 
+ * sincronizado a partir de los datos iniciales del servidor 
+ * y de los resultados de las acciones.
  */
 export function GalleryProvider({ children }) {
   const [images, setImages] = useState(null)
